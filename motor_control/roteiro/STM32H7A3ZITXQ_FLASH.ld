@@ -167,6 +167,15 @@ SECTIONS
     . = ALIGN(8);
   } >RAM
 
+  /* SRAM4 (SRD domain) - accessible by BDMA2 */
+  .srd_bss (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.srd_bss)
+    *(.srd_bss*)
+    . = ALIGN(4);
+  } >RAM_SRD
+
   /* Remove information from the standard libraries */
   /DISCARD/ :
   {
